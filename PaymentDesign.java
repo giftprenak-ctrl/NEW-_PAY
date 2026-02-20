@@ -2,6 +2,12 @@ package paymentdesign;
 
 public class PaymentDesign {
     public static void main(String[] args) {
+        double total = 120000;
+
+        double bankAmount = total * 0.40;
+       double mobileAmount = total * 0.60;
+
+            
         // verification methods
         verificationinterface bankverification = new bankverification();
         verificationinterface mobileverification = new mobileverification(); 
@@ -16,7 +22,7 @@ public class PaymentDesign {
         processor.addPayment(bankPayment);
         processor.addPayment(mobilePayment);
         
-        double[] amounts = {1000.50, 2500.75};
+        double[] amounts = {bankAmount, mobileAmount};
         processor.processPayments(amounts);
     }
 
